@@ -69,7 +69,7 @@ export const turnoDeNocheDeck: Deck = {
       kicker: "El experimento · 0:30",
       component: EmpresaSlide,
       guide: {
-        intro: "Señal Feliz es una empresa inventada que vende internet. El problema es real: después de las 5 pm los clientes escriben y nadie les contesta.",
+        intro: "Señal Feliz vende internet. El problema es real: después de las 5 pm los clientes escriben y nadie les contesta.",
         takeaway: "Los 4 Bots recibieron el mismo archivo: precios, horarios y lo que no pueden hacer, como dar descuentos.",
       },
       speakerNotes: notes("0:30", "La empresa es inventada: se llama Señal Feliz y vende internet. Pero el problema es real en cualquier negocio: después de las 5 de la tarde los clientes escriben y nadie les contesta. A los 4 Bots les di el mismo archivo con toda la información: precios, horarios y lo que NO pueden hacer, como dar descuentos."),

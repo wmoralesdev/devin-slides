@@ -158,7 +158,7 @@ export function EmpresaSlide() {
           <span className="it blue">Señal Feliz.</span>
         </h2>
         <p className="a sub" style={d(2)}>
-          Vende internet. Es inventada.
+          Vende internet.
         </p>
         <div className="a tn-problem" style={d(4)}>
           <span className="mono">El problema</span>
