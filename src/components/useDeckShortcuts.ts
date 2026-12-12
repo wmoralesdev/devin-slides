@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { backingDeck } from "../decks/backing/deck";
 import { talkDecks } from "../decks/talks";
-import { deckShortcutIndex } from "./keyboardShortcuts";
+import { deckShortcutDigit } from "./keyboardShortcuts";
 
 /**
  * The whole page goes fullscreen, the same element /slides uses, so it lasts
@@ -19,18 +20,18 @@ async function enterFullscreen() {
   }
 }
 
-/** ⌥1…⌥9 open that talk's first slide in /slides, in fullscreen, from any page of the site. */
+/** ⌥1…⌥9 open that talk's first slide (⌥0 the backing) in /slides, in fullscreen, from any page of the site. */
 export function useDeckShortcuts() {
   const navigate = useNavigate();
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      const index = deckShortcutIndex(event);
-      if (index === undefined) return;
-      const talk = talkDecks[index];
-      if (!talk) return;
+      const digit = deckShortcutDigit(event);
+      if (digit === undefined) return;
+      const deck = digit === 0 ? backingDeck : talkDecks[digit - 1];
+      if (!deck) return;
       event.preventDefault();
       void enterFullscreen();
-      void navigate({ to: "/slides/$deckSlug", params: { deckSlug: talk.slug }, search: { slide: undefined } });
+      void navigate({ to: "/slides/$deckSlug", params: { deckSlug: deck.slug }, search: { slide: undefined } });
     }
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);

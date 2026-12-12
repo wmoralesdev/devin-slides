@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deckShortcutIndex, isFullscreenShortcut } from "./keyboardShortcuts";
+import { deckShortcutDigit, isFullscreenShortcut } from "./keyboardShortcuts";
 
 const key = (k: string, mods: Partial<Record<"metaKey" | "ctrlKey" | "altKey" | "shiftKey", boolean>> = {}) => ({
   key: k,
@@ -34,18 +34,20 @@ const code = (c: string, mods: Partial<Record<"metaKey" | "ctrlKey" | "altKey" |
   ...mods,
 });
 
-describe("deckShortcutIndex", () => {
-  it("maps ⌥1…⌥9 (row and numpad) to talk indexes", () => {
-    expect(deckShortcutIndex(code("Digit1", { altKey: true }))).toBe(0);
-    expect(deckShortcutIndex(code("Digit5", { altKey: true }))).toBe(4);
-    expect(deckShortcutIndex(code("Numpad3", { altKey: true }))).toBe(2);
+describe("deckShortcutDigit", () => {
+  it("maps ⌥0…⌥9 (row and numpad) to their digit", () => {
+    expect(deckShortcutDigit(code("Digit1", { altKey: true }))).toBe(1);
+    expect(deckShortcutDigit(code("Digit5", { altKey: true }))).toBe(5);
+    expect(deckShortcutDigit(code("Numpad3", { altKey: true }))).toBe(3);
+    expect(deckShortcutDigit(code("Digit0", { altKey: true }))).toBe(0);
+    expect(deckShortcutDigit(code("Numpad0", { altKey: true }))).toBe(0);
   });
 
-  it("ignores plain digits, 0, ⌘ and other combinations", () => {
-    expect(deckShortcutIndex(code("Digit1"))).toBeUndefined();
-    expect(deckShortcutIndex(code("Digit0", { altKey: true }))).toBeUndefined();
-    expect(deckShortcutIndex(code("Digit1", { metaKey: true }))).toBeUndefined();
-    expect(deckShortcutIndex(code("Digit1", { altKey: true, shiftKey: true }))).toBeUndefined();
-    expect(deckShortcutIndex(code("KeyF", { altKey: true }))).toBeUndefined();
+  it("ignores plain digits, ⌘ and other combinations", () => {
+    expect(deckShortcutDigit(code("Digit1"))).toBeUndefined();
+    expect(deckShortcutDigit(code("Digit0"))).toBeUndefined();
+    expect(deckShortcutDigit(code("Digit1", { metaKey: true }))).toBeUndefined();
+    expect(deckShortcutDigit(code("Digit1", { altKey: true, shiftKey: true }))).toBeUndefined();
+    expect(deckShortcutDigit(code("KeyF", { altKey: true }))).toBeUndefined();
   });
 });

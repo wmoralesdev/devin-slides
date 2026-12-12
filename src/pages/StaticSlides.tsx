@@ -55,7 +55,7 @@ function SlideReader({
   activeIndex: number;
 }) {
   const navigate = useNavigate();
-  // Starts focused when the previous deck left the page in fullscreen (⌥1…⌥9).
+  // Starts focused when the previous deck left the page in fullscreen (⌥0…⌥9).
   const [focusMode, setFocusMode] = useState(() => Boolean(document.fullscreenElement));
   const [sharedLink, setSharedLink] = useState<{
     url: string;
