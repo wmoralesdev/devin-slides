@@ -10,7 +10,8 @@
   --ht-lit-mid: #5a4bb8;
   --ht-lit-low: #2d2840;
 }
-[data-slide-theme="dark"] .dv-slide > .bk-halftone {
+[data-slide-theme="dark"] .dv-slide > .bk-halftone,
+.dv-slide[data-slide-theme="dark"] > .bk-halftone {
   --ht-ink: #eeebf7;
   --ht-accent: #9184ff;
 }
@@ -19,4 +20,12 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Almost black, in both themes; the page around it in backdrop mode matches, so no edge shows. */
+.bk-slide {
+  --slide-bg: #111112;
+}
+.static-slides.is-backdrop:has(.bk-slide) {
+  background: #111112;
 }
