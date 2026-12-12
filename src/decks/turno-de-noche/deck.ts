@@ -248,18 +248,18 @@ export const turnoDeNocheDeck: Deck = {
     {
       slug: "preguntas",
       title: "ElevenCreative Build Night",
-      kicker: "Invitación y preguntas",
+      kicker: "Invitación",
       component: InvitacionSlide,
       guide: {
         intro: "Te invitamos a la ElevenCreative Build Night: una noche para crear con IA de voz y audio usando ElevenLabs. Narraciones, podcasts, música, efectos de sonido, doblaje o personajes con voz.",
         sections: [
           { title: "Cuándo", body: "Viernes 18 de diciembre, de 6:00 a 9:00 pm." },
-          { title: "Dónde", body: "UFG, Edificio de Bibliotecas y Laboratorios Especializados, Ave. Francisco Gavidia, San Salvador." },
+          { title: "Dónde", body: "Biblioteca Café, Presidente Plaza, San Salvador." },
           { title: "Qué traer", body: "Tu laptop, audífonos y ganas de experimentar. No necesitás experiencia." },
         ],
         takeaway: "Registrate en luma.com/h4eno9db.",
       },
-      speakerNotes: notes("1:00", "Antes de las preguntas, una invitación: el viernes 18 de diciembre, de 6 a 9 pm, hacemos la ElevenCreative Build Night en la UFG, con ElevenLabs. Una noche para crear con IA de voz y audio: no hace falta experiencia, solo laptop y audífonos. El QR lleva al registro en Luma. (Dejá el QR en pantalla y abrí preguntas.)"),
+      speakerNotes: notes("1:00", "Una invitación: el viernes 18 de diciembre, de 6 a 9 pm, hacemos la ElevenCreative Build Night en la Biblioteca Café de Presidente Plaza, con ElevenLabs. Una noche para crear con IA de voz y audio: no hace falta experiencia, solo laptop y audífonos. El QR lleva al registro en Luma. (Dejá el QR en pantalla.)"),
     },
   ],
 };

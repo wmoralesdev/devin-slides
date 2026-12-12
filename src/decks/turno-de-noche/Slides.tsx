@@ -850,7 +850,7 @@ export const INVITE_URL = "https://luma.com/h4eno9db";
 
 const INVITE_DETAILS = [
   ["Cuándo", "Viernes 18 de diciembre · 6:00 a 9:00 pm"],
-  ["Dónde", "UFG · Edificio de Bibliotecas y Laboratorios Especializados"],
+  ["Dónde", "Biblioteca Café · Presidente Plaza"],
   ["Traé", "Tu laptop y audífonos. No necesitás experiencia."],
 ] as const;
 
@@ -876,15 +876,12 @@ export function InvitacionSlide() {
           ))}
         </div>
       </div>
-      <div className="a tn-end-foot" style={d(6)}>
-        <div className="tn-end-q">
-          ¿Preguntas<span className="blue">?</span>
-        </div>
+      <div className="a tn-end-foot tn-invite-host" style={d(6)}>
         <div className="tn-end-me">
           <img src={PHOTO} alt="Daniela Huezo" />
           <div>
             <b>Daniela Huezo</b>
-            <span className="mono">Co-founder · Ai Labs</span>
+            <span className="mono">Organiza junto a Eleven Creative</span>
           </div>
         </div>
       </div>
