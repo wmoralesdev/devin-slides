@@ -1,0 +1,169 @@
+/* Charla «Devin Security». Prefijo: ds- */
+
+.ds-note {
+  margin-top: 1.6cqw;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  letter-spacing: 0.04em;
+}
+.ds-code {
+  padding: 0.1cqw 0.45cqw;
+  border: 0.08cqw solid var(--slide-border);
+  border-radius: 0.4cqw;
+  background: var(--slide-surface);
+  color: var(--slide-fg);
+  font-family: var(--slide-mono);
+  font-size: 0.88em;
+}
+
+/* 03 · El problema */
+.ds-problema-title {
+  max-width: 70cqw;
+  margin-bottom: 3cqw;
+  font-size: 5cqw;
+}
+.ds-problema .dv-cards {
+  margin-top: auto;
+}
+
+/* 04 · DevSecOps */
+.ds-lead {
+  max-width: 62cqw;
+  margin-bottom: auto;
+}
+
+/* 05 · Cómo escanea */
+.ds-escaneo .dv-steps {
+  margin-top: auto;
+}
+.ds-escaneo-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  margin-top: 2.4cqw;
+  padding-top: 1.4cqw;
+  border-top: 0.08cqw solid var(--slide-border);
+}
+.ds-escaneo-modes > span {
+  margin-left: auto;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.9cqw;
+}
+
+/* 06 · Del hallazgo al PR: texto a la izquierda, sesión a la derecha */
+.slide-canvas.ds-fix {
+  flex-direction: row;
+  align-items: center;
+  gap: 4cqw;
+}
+.ds-fix-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ds-fix .dv-heading {
+  font-size: 3.9cqw;
+}
+.ds-fix .dv-lead {
+  font-size: 1.5cqw;
+}
+.ds-fix-chips {
+  display: flex;
+  gap: 0.7cqw;
+  margin-top: 2.2cqw;
+}
+.ds-fix-session {
+  position: relative;
+  flex: none;
+  width: 46cqw;
+}
+.ds-fix-session .dv-terminal {
+  position: relative;
+  z-index: 2;
+}
+.ds-fix-bot {
+  position: absolute !important;
+  top: -6.4cqw;
+  right: 2.4cqw;
+  z-index: 1;
+}
+
+/* 07 · Devin Review */
+.slide-canvas.ds-review {
+  flex-direction: row;
+  align-items: center;
+  gap: 5cqw;
+}
+.ds-review-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ds-review .dv-lead {
+  font-size: 1.5cqw;
+  line-height: 1.5;
+}
+.ds-review-checks {
+  flex: none;
+  width: 36cqw;
+  grid-template-columns: 1fr;
+}
+
+/* 06 · Importar hallazgos */
+.ds-importar .dv-cards {
+  margin-top: auto;
+}
+
+/* 10 · Automatizar (reusa el layout de .ds-fix) */
+.ds-templates {
+  display: grid;
+  gap: 0.4cqw;
+  margin: 1.8cqw 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--slide-mono);
+  font-size: 1cqw;
+}
+.ds-templates li {
+  padding-left: 1cqw;
+  border-left: 0.25cqw solid var(--talk);
+}
+.ds-auto .ds-fix-session {
+  width: 48cqw;
+}
+
+/* 11 · Red Teaming */
+.ds-rt-lead {
+  max-width: 64cqw;
+}
+.ds-rt .dv-steps {
+  margin-top: auto;
+}
+.ds-rt-guard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 2.2cqw;
+  padding-top: 1.4cqw;
+  border-top: 0.08cqw solid var(--slide-border);
+}
+.ds-rt-label {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ds-rt-checks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 13 · Enterprise */
+.ds-nube .dv-cards {
+  margin-top: auto;
+}
