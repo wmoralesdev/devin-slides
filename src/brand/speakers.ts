@@ -28,7 +28,8 @@ export const speakers = {
   walter: { id: "walter-morales", name: "Walter Morales", role: "Co-founder · Ai Labs y MediConecto", bot: "blossom" },
   /** «Devin Security: del hallazgo al pull request». */
   seguridad: { id: "hector-martinez", name: "Hector Martinez", role: "Software Engineer · Seguridad y escalabilidad", photo: "/speakers/hector-martinez.png", bot: "hexagon" },
-  speaker5: { id: "speaker-5", name: "Speaker Cinco", role: "Rol por confirmar", bot: "teardrop" },
+  /** «Flappy Cat nativo con Devin» */
+  saul: { id: "saul-calderon", name: "Saúl Calderón", role: "Product Engineer", bot: "gear" },
 } satisfies Record<string, Speaker>;
 
 export const firstName = (speaker: Speaker) => speaker.name.split(" ")[0];
