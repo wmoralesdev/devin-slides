@@ -8,6 +8,7 @@
     { "source": "/deck/:path*", "destination": "/index.html" },
     { "source": "/present/:path*", "destination": "/index.html" },
     { "source": "/screen/:path*", "destination": "/index.html" },
-    { "source": "/join/:path*", "destination": "/index.html" }
+    { "source": "/join/:path*", "destination": "/index.html" },
+    { "source": "/rifa", "destination": "/index.html" }
   ]
 }

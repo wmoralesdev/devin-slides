@@ -11,6 +11,7 @@ import { DeckPage, PresenterPage } from "./pages/Presenter";
 import { AudiencePage } from "./pages/Audience";
 import { ProjectionPage } from "./pages/Projection";
 import { StaticSlidesPage } from "./pages/StaticSlides";
+import { RafflePage } from "./pages/Raffle";
 import { findDeck } from "./decks";
 import { LiveProvider } from "./live/LiveProvider";
 import { useDeckShortcuts } from "./components/useDeckShortcuts";
@@ -19,7 +20,7 @@ function RootLayout() {
   useDeckShortcuts();
   const isStaticReader = useRouterState({
     select: (state) =>
-      state.matches.some((match) => match.routeId === "/slides/$deckSlug"),
+      state.matches.some((match) => match.routeId === "/slides/$deckSlug" || match.routeId === "/rifa"),
   });
   const deckSlug = useRouterState({
     select: (state) => {
@@ -92,6 +93,12 @@ export const staticSlidesRoute = createRoute({
   }),
   component: StaticSlidesPage,
 });
+// The raffle runs in the tab only: no live session, so it skips the LiveProvider like /slides.
+export const raffleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/rifa",
+  component: RafflePage,
+});
 export const audienceRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/join/$sessionId",
@@ -107,6 +114,7 @@ export const router = createRouter({
     libraryRoute,
     deckRoute,
     staticSlidesRoute,
+    raffleRoute,
     presenterRoute,
     audienceRoute,
     projectionRoute,
