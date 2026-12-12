@@ -25,7 +25,7 @@ Abrí `http://localhost:5173`. No hace falta Convex para ver ni presentar tu dec
 
 ## 1. Sumate como speaker
 
-La agenda tiene cinco charlas. Josué (`devin-for-solo-founders`), Daniela (`turno-de-noche`), Walter (`cloud-agents-swe-fusion`) y Hector (`devin-security`) ya subieron la suya; queda un lugar reservado (`speaker5` en `src/brand/speakers.ts`, con su carpeta `src/decks/speaker-5/`). Completalo con tu nombre y rol, o agregá una entrada nueva. Cada speaker elige uno de los bots oficiales de Devin que no use nadie más: su color tiñe tu portada, tus acentos y tu footer.
+La agenda tiene cinco charlas. Josué (`devin-for-solo-founders`), Daniela (`turno-de-noche`), Walter (`cloud-agents-swe-fusion`), Hector (`devin-security`) y Saúl (`flappy-cat-con-devin`) ya subieron la suya, así que no quedan lugares reservados. Para sumar una charla, agregá tu entrada en `src/brand/speakers.ts` con tu nombre y rol. Cada speaker elige uno de los bots oficiales de Devin que no use nadie más: su color tiñe tu portada, tus acentos y tu footer.
 
 ```ts
 ana: {
@@ -41,7 +41,7 @@ Bots disponibles (en `src/brand/bots.ts`): `octagon`, `top-tab`, `hexagon`, `tri
 
 ## 2. Creá tu carpeta
 
-Si tenés un lugar reservado, tu carpeta ya existe (`src/decks/speaker-N/`): reemplazá el título y las slides de ejemplo. Si no, copiá la charla de ejemplo:
+Copiá la charla de ejemplo:
 
 ```bash
 cp -R src/decks/tu-charla src/decks/<slug>

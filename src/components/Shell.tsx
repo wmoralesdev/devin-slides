@@ -77,8 +77,7 @@ export function UploadContent({ onClose }: { onClose: () => void }) {
           <h3>Copiá la charla de ejemplo</h3>
           <p>
             Duplicá <code>src/decks/tu-charla/</code> con el slug de tu charla
-            (o completá tu carpeta <code>speaker-N</code>) y elegí tu bot de
-            Devin en <code>src/brand/speakers.ts</code>.
+            y elegí tu bot de Devin en <code>src/brand/speakers.ts</code>.
           </p>
         </div>
       </div>
