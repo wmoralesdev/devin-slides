@@ -31,5 +31,7 @@ export type Deck = {
   /** The shared waiting cover is slide 00, outside the talk's numbered content. */
   firstSlideNumber?: 0 | 1;
   presentationMode?: "standalone";
+  /** Projection backdrop: /slides shows only the canvas, edge to edge; the controls appear on mouse move and hide on their own. */
+  backdrop?: boolean;
   slides: SlideDefinition[];
 };

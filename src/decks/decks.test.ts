@@ -32,7 +32,8 @@ describe("Devin decks", () => {
   });
 
   it("starts every deck with the shared 00 cover and ends talks with questions", () => {
-    for (const deck of decks) {
+    // The backing deck is a single projection slide (the otter), with no cover.
+    for (const deck of decks.filter((deck) => deck.slug !== "backing")) {
       expect(deck.firstSlideNumber).toBe(0);
       expect(deck.slides[0].slug).toBe("espera");
       expect(deck.slides[0].question).toBeUndefined();

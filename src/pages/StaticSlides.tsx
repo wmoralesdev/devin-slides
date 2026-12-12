@@ -65,6 +65,8 @@ function SlideReader({
   const firstSlideNumber = deck.firstSlideNumber ?? 1;
   const slide = deck.slides[activeIndex];
   const Component = slide.component;
+  const backdrop = !!deck.backdrop;
+  const idle = useIdle(backdrop);
 
   function move(index: number) {
     if (index < 0 || index >= deck.slides.length || index === activeIndex)
@@ -153,17 +155,18 @@ function SlideReader({
   return (
     <div
       ref={surface}
-      className={`static-slides ${focusMode ? "is-focused" : ""}`}
+      className={`static-slides ${focusMode ? "is-focused" : ""} ${backdrop ? "is-backdrop" : ""} ${backdrop && idle ? "is-idle" : ""}`}
       data-testid="static-slides"
+      data-slide-theme={backdrop ? theme : undefined}
     >
-      <header className="static-slides-heading">
+      {!backdrop && <header className="static-slides-heading">
         <Link to="/" className="static-slides-back">
           <ArrowLeft size={18} aria-hidden="true" />
           <span>Biblioteca</span>
         </Link>
         <h1>{deck.title}</h1>
         <span className="static-slides-keyboard">← → para avanzar</span>
-      </header>
+      </header>}
       <main className="static-slides-screen" aria-label={slide.title}>
         <div
           className="slide-stage active-stage static-slides-canvas"
@@ -249,4 +252,25 @@ function SlideReader({
       </footer>
     </div>
   );
+}
+
+/** Backdrop decks: true after a few seconds without mouse, touch or keyboard; the controls and cursor hide. */
+function useIdle(enabled: boolean, delay = 2500) {
+  const [idle, setIdle] = useState(enabled);
+  useEffect(() => {
+    if (!enabled) return;
+    let timer = window.setTimeout(() => setIdle(true), delay);
+    const wake = () => {
+      setIdle(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setIdle(true), delay);
+    };
+    const events = ["pointermove", "pointerdown", "keydown", "focusin"] as const;
+    for (const name of events) window.addEventListener(name, wake);
+    return () => {
+      window.clearTimeout(timer);
+      for (const name of events) window.removeEventListener(name, wake);
+    };
+  }, [enabled, delay]);
+  return enabled && idle;
 }
