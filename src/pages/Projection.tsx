@@ -9,7 +9,7 @@ import { ProjectedQuestion } from "../components/presenter/ProjectedQuestion";
 import { ProjectedQr } from "../components/presenter/ProjectedQr";
 import { stableContent } from "../components/presenter/sessionContent";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
-import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
+import { isFullscreenShortcut } from "../components/keyboardShortcuts";
 
 export function ProjectionPage() {
   const { deckSlug, sessionId } = projectionRoute.useParams();

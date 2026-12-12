@@ -7,8 +7,7 @@ import { formatSlideNumber } from "../decks/slideNumbers";
 import { SlideControls } from "../components/presenter/SlideControls";
 import { useSlideTheme } from "../components/presenter/useSlideTheme";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
-import { deckShortcutIndex, isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
-import { talkDecks } from "../decks/talks";
+import { isFullscreenShortcut } from "../components/keyboardShortcuts";
 import "./static-slides.css";
 
 /** Public reading mode: the URL is its only navigation state. */
@@ -56,7 +55,7 @@ function SlideReader({
   activeIndex: number;
 }) {
   const navigate = useNavigate();
-  // Starts focused when the previous deck left the page in fullscreen (⌘1…⌘9).
+  // Starts focused when the previous deck left the page in fullscreen (⌥1…⌥9).
   const [focusMode, setFocusMode] = useState(() => Boolean(document.fullscreenElement));
   const [sharedLink, setSharedLink] = useState<{
     url: string;
@@ -85,14 +84,6 @@ function SlideReader({
       if (isFullscreenShortcut(event)) {
         event.preventDefault();
         void toggleFullscreen();
-        return;
-      }
-      const talkIndex = deckShortcutIndex(event);
-      if (talkIndex !== undefined) {
-        event.preventDefault();
-        const talk = talkDecks[talkIndex];
-        if (talk && talk.slug !== deck.slug)
-          void navigate({ to: "/slides/$deckSlug", params: { deckSlug: talk.slug }, search: { slide: undefined } });
         return;
       }
       if (

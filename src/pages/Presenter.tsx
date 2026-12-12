@@ -15,7 +15,7 @@ import { EndSessionModal } from "../components/presenter/EndSessionModal";
 import { ProjectedQuestion } from "../components/presenter/ProjectedQuestion";
 import { useSlideTheme } from "../components/presenter/useSlideTheme";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
-import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
+import { isFullscreenShortcut } from "../components/keyboardShortcuts";
 import { useLive, useLiveTransport } from "../live/LiveProvider";
 import { useSession } from "../live/useSession";
 import { ProjectedQr } from "../components/presenter/ProjectedQr";

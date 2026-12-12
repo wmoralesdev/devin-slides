@@ -13,8 +13,10 @@ import { ProjectionPage } from "./pages/Projection";
 import { StaticSlidesPage } from "./pages/StaticSlides";
 import { findDeck } from "./decks";
 import { LiveProvider } from "./live/LiveProvider";
+import { useDeckShortcuts } from "./components/useDeckShortcuts";
 
 function RootLayout() {
+  useDeckShortcuts();
   const isStaticReader = useRouterState({
     select: (state) =>
       state.matches.some((match) => match.routeId === "/slides/$deckSlug"),
