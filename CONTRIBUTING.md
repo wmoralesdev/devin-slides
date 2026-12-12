@@ -25,7 +25,7 @@ Abrí `http://localhost:5173`. No hace falta Convex para ver ni presentar tu dec
 
 ## 1. Sumate como speaker
 
-La agenda tiene cinco charlas. Josué (`devin-for-solo-founders`), Daniela (`turno-de-noche`), Walter (`cloud-agents-swe-fusion`), Hector (`devin-security`) y Saúl (`flappy-cat-con-devin`) ya subieron la suya, así que no quedan lugares reservados. Para sumar una charla, agregá tu entrada en `src/brand/speakers.ts` con tu nombre y rol. Cada speaker elige uno de los bots oficiales de Devin que no use nadie más: su color tiñe tu portada, tus acentos y tu footer.
+La agenda tiene cinco charlas, en este orden: Josué (`devin-for-solo-founders`), Walter (`cloud-agents-swe-fusion`), Saúl (`flappy-cat-con-devin`), Hector (`devin-security`) y Daniela (`turno-de-noche`). Todas ya están subidas, así que no quedan lugares reservados. Para sumar una charla, agregá tu entrada en `src/brand/speakers.ts` con tu nombre y rol. Cada speaker elige uno de los bots oficiales de Devin que no use nadie más: su color tiñe tu portada, tus acentos y tu footer.
 
 ```ts
 ana: {

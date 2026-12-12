@@ -9,4 +9,4 @@ import { flappyCatConDevinDeck } from "./flappy-cat-con-devin/deck";
  * Each speaker owns one slot: replace the placeholder deck in your folder,
  * or add your talk here in the same pull request as its folder.
  */
-export const talkDecks = [devinForSoloFoundersDeck, turnoDeNocheDeck, cloudAgentsDeck, devinSecurityDeck, flappyCatConDevinDeck];
+export const talkDecks = [devinForSoloFoundersDeck, cloudAgentsDeck, flappyCatConDevinDeck, devinSecurityDeck, turnoDeNocheDeck];

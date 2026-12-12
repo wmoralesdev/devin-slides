@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, Copy } from "@phosphor-icons/react";
 import { staticSlidesRoute } from "../router";
@@ -7,7 +7,8 @@ import { formatSlideNumber } from "../decks/slideNumbers";
 import { SlideControls } from "../components/presenter/SlideControls";
 import { useSlideTheme } from "../components/presenter/useSlideTheme";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
-import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
+import { deckShortcutIndex, isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
+import { talkDecks } from "../decks/talks";
 import "./static-slides.css";
 
 /** Public reading mode: the URL is its only navigation state. */
@@ -55,8 +56,8 @@ function SlideReader({
   activeIndex: number;
 }) {
   const navigate = useNavigate();
-  const surface = useRef<HTMLDivElement>(null);
-  const [focusMode, setFocusMode] = useState(false);
+  // Starts focused when the previous deck left the page in fullscreen (⌘1…⌘9).
+  const [focusMode, setFocusMode] = useState(() => Boolean(document.fullscreenElement));
   const [sharedLink, setSharedLink] = useState<{
     url: string;
     copied: boolean;
@@ -84,6 +85,14 @@ function SlideReader({
       if (isFullscreenShortcut(event)) {
         event.preventDefault();
         void toggleFullscreen();
+        return;
+      }
+      const talkIndex = deckShortcutIndex(event);
+      if (talkIndex !== undefined) {
+        event.preventDefault();
+        const talk = talkDecks[talkIndex];
+        if (talk && talk.slug !== deck.slug)
+          void navigate({ to: "/slides/$deckSlug", params: { deckSlug: talk.slug }, search: { slide: undefined } });
         return;
       }
       if (
@@ -139,7 +148,9 @@ function SlideReader({
     } else {
       setFocusMode(true);
       try {
-        await surface.current?.requestFullscreen?.();
+        // The whole page goes fullscreen, not this reader: switching decks
+        // remounts the reader, and the page stays fullscreen across it.
+        await document.documentElement.requestFullscreen?.();
       } catch {
         // Keep the focused layout in browsers without fullscreen permission.
       }
@@ -160,7 +171,6 @@ function SlideReader({
 
   return (
     <div
-      ref={surface}
       className={`static-slides ${focusMode ? "is-focused" : ""} ${backdrop ? "is-backdrop" : ""} ${backdrop && idle ? "is-idle" : ""}`}
       data-testid="static-slides"
       data-slide-theme={backdrop ? theme : undefined}

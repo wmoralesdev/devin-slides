@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isFullscreenShortcut } from "./fullscreenShortcut";
+import { deckShortcutIndex, isFullscreenShortcut } from "./fullscreenShortcut";
 
 const key = (k: string, mods: Partial<Record<"metaKey" | "ctrlKey" | "altKey" | "shiftKey", boolean>> = {}) => ({
   key: k,
@@ -22,5 +22,20 @@ describe("isFullscreenShortcut", () => {
     expect(isFullscreenShortcut(key("f", { metaKey: true, shiftKey: true }))).toBe(false);
     expect(isFullscreenShortcut(key("f", { metaKey: true, altKey: true }))).toBe(false);
     expect(isFullscreenShortcut(key("g", { metaKey: true }))).toBe(false);
+  });
+});
+
+describe("deckShortcutIndex", () => {
+  it("maps ⌘1…⌘9 and Ctrl+1…9 to talk indexes", () => {
+    expect(deckShortcutIndex(key("1", { metaKey: true }))).toBe(0);
+    expect(deckShortcutIndex(key("5", { ctrlKey: true }))).toBe(4);
+    expect(deckShortcutIndex(key("9", { metaKey: true }))).toBe(8);
+  });
+
+  it("ignores plain digits, 0 and other combinations", () => {
+    expect(deckShortcutIndex(key("1"))).toBeUndefined();
+    expect(deckShortcutIndex(key("0", { metaKey: true }))).toBeUndefined();
+    expect(deckShortcutIndex(key("1", { metaKey: true, shiftKey: true }))).toBeUndefined();
+    expect(deckShortcutIndex(key("f", { metaKey: true }))).toBeUndefined();
   });
 });
