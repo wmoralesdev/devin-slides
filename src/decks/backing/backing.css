@@ -1,0 +1,22 @@
+/* The ailabs.sv hero halftone: the canvas spans the slide, the mark prints right of the otter. */
+.dv-slide > .bk-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  --ht-ink: #16131f;
+  --ht-accent: #614afc;
+  --ht-lit-high: #a99cf5;
+  --ht-lit-mid: #5a4bb8;
+  --ht-lit-low: #2d2840;
+}
+[data-slide-theme="dark"] .dv-slide > .bk-halftone {
+  --ht-ink: #eeebf7;
+  --ht-accent: #9184ff;
+}
+.bk-halftone > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
