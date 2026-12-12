@@ -21,7 +21,7 @@ Abrí `http://localhost:5173`. Sin `VITE_CONVEX_URL` la app corre en **modo loca
 
 La guía completa está en [CONTRIBUTING.md](CONTRIBUTING.md). En corto:
 
-1. Hacé fork y sumate en `src/brand/speakers.ts` eligiendo tu bot de Devin (o completá tu lugar reservado, `speaker3`…`speaker5`).
+1. Hacé fork y sumate en `src/brand/speakers.ts` eligiendo tu bot de Devin (o completá tu lugar reservado, `speaker4` o `speaker5`).
 2. Copiá `src/decks/tu-charla/` a `src/decks/<slug>/` y editá `deck.ts`.
 3. Importá tu deck en `src/decks/talks.ts`.
 4. Armá las slides con el kit en React, **o** exportá tu presentación a imágenes en `public/talks/<slug>/` y listalas con `imageSlides()`, **o** pedíselo a Devin con la skill [`devin-slides`](.agents/skills/devin-slides/SKILL.md).

@@ -1,0 +1,1085 @@
+/* «Cloud agents, modelos SWE y Fusion», de Walter Morales, sobre la línea de «Devin for Solo Founders» (.jl). */
+
+/* ---------- Base ---------- */
+.jl.ca h2 {
+  font-size: 72px;
+  line-height: 1.02;
+  max-width: 1640px;
+}
+.jl.ca .sub {
+  font-size: 30px;
+  margin-top: 20px;
+  max-width: 1480px;
+}
+.jl.ca .ca-hide {
+  visibility: hidden;
+}
+.jl.ca .ca-label {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.jl.ca .light .ca-label {
+  color: var(--ink3);
+}
+.jl.ca .dark .ca-label {
+  color: var(--snow3);
+}
+.jl.ca .light .ca-label.k {
+  color: var(--blue);
+}
+.jl.ca .dark .ca-label.k {
+  color: var(--blue2);
+}
+.jl.ca .ca-name {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.jl.ca .ca-body {
+  font-size: 25px;
+  line-height: 1.38;
+}
+.jl.ca .light .ca-body {
+  color: var(--ink2);
+}
+.jl.ca .dark .ca-body {
+  color: var(--snow2);
+}
+.jl.ca .ca-small {
+  font-size: 21px;
+}
+.jl.ca .ca-bottom {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 150px;
+}
+.jl.ca .ca-src {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 98px;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Cards */
+.jl.ca .ca-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 32px 32px;
+  border-radius: 22px;
+}
+.jl.ca .light .ca-card {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.08), 0 24px 60px -36px rgba(20, 20, 20, 0.35);
+}
+.jl.ca .dark .ca-card {
+  background: #141416;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+/* Key–value rows */
+.jl.ca .ca-kvs {
+  display: flex;
+  flex-direction: column;
+}
+.jl.ca .ca-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  font-size: 25px;
+}
+.jl.ca .light .ca-kv {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.1);
+}
+.jl.ca .dark .ca-kv {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.jl.ca .ca-kv-v {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.jl.ca .light .ca-kv-v {
+  color: var(--blue);
+}
+.jl.ca .dark .ca-kv-v {
+  color: var(--blue2);
+}
+.jl.ca .ca-kv-hot p:first-child {
+  font-weight: 600;
+}
+
+/* Big numbers */
+.jl.ca .ca-big {
+  font-size: 150px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.jl.ca .light .ca-big {
+  color: var(--blue);
+}
+.jl.ca .dark .ca-big {
+  color: var(--blue2);
+}
+
+/* Two-column layouts */
+.jl.ca .ca-split {
+  display: grid;
+  grid-template-columns: 1fr 640px;
+  gap: 80px;
+  margin-top: 46px;
+  align-items: start;
+}
+.jl.ca .ca-split-stream {
+  grid-template-columns: 1fr 600px;
+  margin-top: 40px;
+}
+.jl.ca .ca-split-panel {
+  grid-template-columns: 1fr 560px;
+}
+.jl.ca .ca-panel {
+  gap: 18px;
+}
+.jl.ca .ca-guess {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.jl.ca .ca-guess .ca-body {
+  margin-top: 10px;
+}
+
+/* Ruled rows */
+.jl.ca .ca-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.jl.ca .ca-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+}
+.jl.ca .dark .ca-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.jl.ca .light .ca-row {
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
+}
+.jl.ca .ca-row-name {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Ruled columns */
+.jl.ca .ca-cols3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 54px;
+}
+.jl.ca .ca-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 26px;
+}
+.jl.ca .dark .ca-col {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.jl.ca .light .ca-col {
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
+}
+
+/* Flow of nodes with arrows */
+.jl.ca .ca-flow {
+  display: flex;
+  align-items: stretch;
+  margin-top: 46px;
+}
+.jl.ca .ca-node {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 30px 30px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.08), 0 24px 60px -36px rgba(20, 20, 20, 0.35);
+  position: relative;
+}
+.jl.ca .ca-node.ca-node-lead {
+  background: var(--ink);
+  color: var(--snow);
+  box-shadow: 0 0 0 2px var(--blue), 0 30px 70px -30px rgba(49, 124, 255, 0.55);
+}
+.jl.ca .ca-node-lead .ca-label.k {
+  color: var(--blue2);
+}
+.jl.ca .ca-node-lead .ca-body {
+  color: var(--snow2);
+}
+.jl.ca .ca-arrow {
+  flex: none;
+  width: 72px;
+  align-self: center;
+  height: 3px;
+  position: relative;
+  color: var(--ink3);
+  background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 18px);
+  background-size: 36px 3px;
+}
+.jl.ca.jl-live .ca-arrow {
+  animation-name: jl-rise, ca-march;
+  animation-duration: 0.9s, 1.2s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1), linear;
+  animation-iteration-count: 1, infinite;
+}
+.jl.ca .ca-arrow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  border: 9px solid transparent;
+  border-left: 12px solid currentColor;
+  border-right: 0;
+  transform: translateY(-50%);
+}
+@keyframes ca-march {
+  to {
+    background-position: 36px 0;
+  }
+}
+
+/* ---------- 01 · Animación del logo ---------- */
+.jl.ca .ca-intro {
+  background: #eeeeee;
+  padding: 0;
+}
+.jl.ca .ca-intro::before,
+.jl.ca .ca-intro::after {
+  display: none;
+}
+.jl.ca .ca-intro-media {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  display: block;
+}
+.jl.ca .ca-intro-reduced {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jl.ca .ca-intro-video {
+    display: none;
+  }
+  .jl.ca .ca-intro-reduced {
+    display: block;
+  }
+}
+
+/* ---------- 02 · Portada ---------- */
+.jl.ca .ca-cover-mark {
+  position: absolute;
+  right: 120px;
+  top: 170px;
+  width: 640px;
+  height: 722px;
+  color: var(--snow);
+  opacity: 0.07;
+}
+.jl.ca .slide.active .ca-cover-mark {
+  animation: ca-mark-in 1.2s cubic-bezier(0.2, 0.75, 0.2, 1) 0.2s both;
+}
+@keyframes ca-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.07;
+    transform: none;
+  }
+}
+.jl.ca .ca-cover-text {
+  position: absolute;
+  left: 120px;
+  top: 190px;
+  width: 1280px;
+}
+.jl.ca .ca-cover .ca-label {
+  margin-bottom: 26px;
+}
+.jl.ca .ca-cover h1 {
+  font-size: 128px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.jl.ca .ca-cover h1 .it {
+  font-size: 148px;
+  letter-spacing: -0.03em;
+}
+.jl.ca .ca-cover-sub {
+  font-size: 36px;
+  margin-top: 36px;
+  max-width: 1120px;
+}
+.jl.ca .ca-cover-by {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 64px;
+}
+.jl.ca .ca-cover-bot {
+  display: block;
+  width: 104px;
+  flex: none;
+}
+.jl.ca .ca-cover-by b {
+  display: block;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.jl.ca .ca-cover-by span.mono {
+  display: block;
+  font-size: 22px;
+  color: var(--snow2);
+  margin-top: 6px;
+}
+
+/* ---------- 03 · Devin hoy ---------- */
+.jl.ca .ca-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+.jl.ca .ca-agenda {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
+}
+.jl.ca .ca-agenda div {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- 04–05 · La pregunta ---------- */
+.jl.ca .ca-pregunta h2.ca-q {
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.jl.ca .ca-pregunta h2.ca-q .it {
+  font-size: 112px;
+  letter-spacing: -0.03em;
+}
+.jl.ca .ca-hands {
+  margin-top: 40px;
+  font-size: 22px;
+}
+.jl.ca .ca-levers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 22px;
+}
+.jl.ca .ca-lever {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 2px solid var(--blue2);
+}
+
+/* ---------- 06 · MicroVMs ---------- */
+.jl.ca .ca-vm .ca-split {
+  grid-template-columns: 1fr 680px;
+}
+.jl.ca .ca-vmgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.jl.ca .ca-vm-tile {
+  height: 96px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: var(--blue2);
+  color: var(--night);
+  border: 2px solid var(--blue2);
+}
+.jl.ca .ca-vm-sleep {
+  background: var(--night2);
+  color: var(--snow3);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.jl.ca.jl-live .ca-vm-tile {
+  animation: ca-vm-in 0.42s ease-out both;
+  animation-delay: calc(var(--i, 0) * 50ms + 500ms);
+}
+.jl.ca.jl-live .ca-vm-sleep {
+  animation:
+    ca-vm-in 0.42s ease-out calc(var(--i, 0) * 50ms + 500ms) both,
+    ca-vm-sleep 0.6s ease-in-out 1.9s both;
+}
+.jl.ca.jl-live .ca-vm-wake {
+  animation:
+    ca-vm-in 0.42s ease-out calc(var(--i, 0) * 50ms + 500ms) both,
+    ca-vm-wake 0.6s ease-in-out 2.7s both;
+}
+@keyframes ca-vm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ca-vm-sleep {
+  from {
+    background-color: var(--blue2);
+    color: var(--night);
+    border-color: var(--blue2);
+  }
+  to {
+    background-color: var(--night2);
+    color: var(--snow3);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+}
+@keyframes ca-vm-wake {
+  from {
+    background-color: var(--night2);
+    color: var(--snow3);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  to {
+    background-color: var(--blue2);
+    color: var(--night);
+    border-color: var(--blue2);
+  }
+}
+.jl.ca .ca-legend {
+  display: flex;
+  gap: 40px;
+  margin-top: 26px;
+  font-size: 22px;
+  color: var(--snow2);
+}
+.jl.ca .ca-legend span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.jl.ca .ca-sw {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+}
+.jl.ca .ca-sw-on {
+  background: var(--blue2);
+}
+.jl.ca .ca-sw-off {
+  background: var(--night2);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- 07 · GPU ---------- */
+.jl.ca .ca-tech {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.jl.ca .ca-tech > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 2px solid var(--blue);
+}
+
+/* ---------- 08 · Zero-trust ---------- */
+.jl.ca .ca-session {
+  margin-top: 34px;
+}
+.jl.ca .ca-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 34px 20px;
+}
+.jl.ca .ca-step {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 11px 0;
+  font-size: 25px;
+  line-height: 1.3;
+  color: var(--snow2);
+}
+.jl.ca .ca-step + .ca-step {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.jl.ca .ca-step .ca-label {
+  color: var(--snow3);
+}
+.jl.ca .ca-step-hot {
+  color: var(--snow);
+}
+.jl.ca .ca-step-hot .ca-label {
+  color: var(--blue2);
+}
+
+/* ---------- 09–10 · Stream ---------- */
+.jl.ca .ca-stream .ca-rows {
+  gap: 18px;
+}
+.jl.ca .ca-stream .ca-row .ca-body {
+  font-size: 24px;
+}
+.jl.ca .ca-kv-head {
+  margin-top: 14px;
+}
+
+/* ---------- 11 · Línea de tiempo ---------- */
+.jl.ca .ca-tl {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  margin-top: 76px;
+  position: relative;
+}
+.jl.ca .ca-tl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(20, 20, 20, 0.14);
+}
+.jl.ca .ca-tl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 34px;
+  position: relative;
+}
+.jl.ca .ca-tl-dot {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid rgba(20, 20, 20, 0.35);
+}
+.jl.ca .ca-tl-now .ca-tl-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.jl.ca.jl-live .ca-tl-now .ca-tl-dot {
+  animation: ca-ping 1.8s infinite;
+}
+@keyframes ca-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(49, 124, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(49, 124, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(49, 124, 255, 0);
+  }
+}
+.jl.ca .ca-tl-now::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--blue);
+}
+.jl.ca .ca-tl-name {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.jl.ca .ca-timeline .ca-body {
+  font-size: 23px;
+}
+.jl.ca .ca-takeaway {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: 1500px;
+}
+
+/* ---------- 12 · Familia SWE ---------- */
+.jl.ca .ca-chips {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.jl.ca .ca-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #141416;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.jl.ca .ca-chip .ca-label {
+  font-size: 16px;
+}
+.jl.ca .ca-chip-now {
+  box-shadow: 0 0 0 2px var(--blue2), 0 24px 60px -30px rgba(73, 176, 255, 0.45);
+}
+.jl.ca .ca-chip-name {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 15–16 · Barras ---------- */
+.jl.ca .ca-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.jl.ca .ca-bar-row {
+  display: grid;
+  grid-template-columns: 270px 1fr 90px;
+  align-items: center;
+  gap: 22px;
+  font-size: 28px;
+}
+.jl.ca .ca-bar-track {
+  height: 46px;
+}
+.jl.ca .ca-bar {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: #d9d8d2;
+  transform-origin: left;
+}
+.jl.ca.jl-live .a .ca-bar {
+  animation: ca-grow 1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 110ms + 250ms);
+}
+.jl.ca .ca-bar-row-hot .ca-bar {
+  background: var(--blue);
+}
+.jl.ca .ca-bar-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes ca-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- 17–18 · Bots ---------- */
+.jl.ca .ca-bots .ca-node {
+  min-height: 300px;
+}
+.jl.ca .ca-node-bot {
+  position: absolute;
+  right: 22px;
+  top: -46px;
+  width: 104px;
+}
+.jl.ca .ca-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.jl.ca .ca-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.1);
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.jl.ca .ca-pill-bot {
+  display: block;
+  width: 34px;
+  flex: none;
+}
+.jl.ca .ca-stats {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+.jl.ca .ca-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jl.ca .ca-stat-num {
+  font-size: 68px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jl.ca .ca-stats .ca-body {
+  font-size: 22px;
+}
+
+/* ---------- 19 · Fusion ---------- */
+.jl.ca .ca-fx {
+  display: grid;
+  grid-template-columns: 600px 1fr 600px;
+  margin-top: 40px;
+}
+.jl.ca .ca-fx-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 34px;
+  border-radius: 22px;
+  background: #141416;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.jl.ca .ca-fx-lead {
+  box-shadow: 0 0 0 2px var(--blue2), 0 30px 80px -30px rgba(73, 176, 255, 0.4);
+}
+.jl.ca .ca-fx-mid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+  padding: 0 34px;
+}
+.jl.ca .ca-fx-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.jl.ca .ca-fx-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  position: relative;
+  background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 18px);
+  background-size: 36px 3px;
+}
+.jl.ca .ca-fx-out {
+  color: var(--blue2);
+}
+.jl.ca .ca-fx-back {
+  color: var(--snow3);
+}
+.jl.ca.jl-live .ca-fx-out {
+  animation: ca-march 1.2s linear infinite;
+}
+.jl.ca.jl-live .ca-fx-back {
+  animation: ca-march-back 1.2s linear infinite;
+}
+@keyframes ca-march-back {
+  to {
+    background-position: -36px 0;
+  }
+}
+.jl.ca .ca-fx-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border: 9px solid transparent;
+  transform: translateY(-50%);
+}
+.jl.ca .ca-fx-out::after {
+  right: -2px;
+  border-left: 12px solid currentColor;
+  border-right: 0;
+}
+.jl.ca .ca-fx-back::after {
+  left: -2px;
+  border-right: 12px solid currentColor;
+  border-left: 0;
+}
+.jl.ca .ca-cols3-tight {
+  margin-top: 0;
+}
+.jl.ca .ca-cols3-tight .ca-name.blue {
+  color: var(--blue2);
+}
+
+/* ---------- 20–21 · Con y sin sidekick ---------- */
+.jl.ca .ca-cmp {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+}
+.jl.ca .ca-cmp-row {
+  display: grid;
+  grid-template-columns: 1fr 230px 290px;
+  align-items: baseline;
+  padding: 13px 0;
+  font-size: 27px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.1);
+}
+.jl.ca .ca-cmp-row > :not(:first-child) {
+  text-align: right;
+}
+.jl.ca .ca-cmp-head {
+  padding-top: 0;
+}
+.jl.ca .ca-cmp-num {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.jl.ca .ca-cmp-duo {
+  color: var(--blue);
+}
+.jl.ca .ca-delta {
+  display: inline-block;
+  min-width: 76px;
+  margin-left: 14px;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink3);
+}
+.jl.ca .ca-delta-up {
+  color: var(--green);
+}
+.jl.ca .ca-duo-q {
+  margin-top: 26px;
+}
+.jl.ca .ca-quote {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 22 · Con lupa ---------- */
+.jl.ca .ca-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 44px;
+}
+.jl.ca .ca-risks .ca-card {
+  gap: 10px;
+  padding: 26px 32px 28px;
+}
+.jl.ca .ca-controls {
+  font-size: 23px;
+}
+
+/* ---------- 23 · La idea de fondo ---------- */
+.jl.ca .slide.ca-statement {
+  background: var(--blue);
+  color: #0b0b0a;
+}
+.jl.ca .slide.ca-statement::after {
+  display: none;
+}
+.jl.ca .ca-statement .ch-top .l,
+.jl.ca .ca-statement .ch-bot {
+  color: #0b0b0a;
+}
+.jl.ca .ca-statement .kick {
+  color: #0b0b0a;
+}
+.jl.ca .ca-statement .kick .n {
+  background: #0b0b0a;
+  color: var(--blue);
+}
+.jl.ca .ca-statement-body {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.jl.ca .ca-statement h2 {
+  font-size: 118px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.jl.ca .ca-statement h2 .it {
+  font-size: 128px;
+  letter-spacing: -0.03em;
+}
+.jl.ca .ca-st-quote {
+  margin-top: 48px;
+  font-size: 38px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  max-width: 1400px;
+}
+
+/* ---------- 24 · Cierre ---------- */
+.jl.ca .ca-idea-n {
+  font-size: 68px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--blue2);
+}
+.jl.ca .ca-close-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+}
+.jl.ca .ca-cmd {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 24px;
+  padding: 20px 28px;
+  border-radius: 14px;
+  background: #141416;
+  color: var(--snow);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.jl.ca .ca-cmd-p {
+  color: var(--blue2);
+  margin-right: 8px;
+}
+.jl.ca .ca-close-q {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+}
+.jl.ca .ca-close-q h3 {
+  font-size: 84px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.jl.ca .ca-close-bot {
+  display: block;
+  width: 130px;
+  flex: none;
+}
+.jl.ca .ca-close-logo {
+  display: flex;
+  width: 210px;
+  margin-top: 18px;
+}
+
+/* ---------- Ajustes de escala por slide ---------- */
+.jl.ca .ca-hoy .ca-card {
+  min-height: 330px;
+  padding: 34px 34px 36px;
+}
+.jl.ca .ca-hoy .ca-name {
+  font-size: 40px;
+}
+.jl.ca .ca-hoy .ca-body {
+  font-size: 27px;
+}
+.jl.ca .ca-gpu .ca-node {
+  min-height: 250px;
+}
+.jl.ca .ca-gpu .ca-node .ca-body {
+  font-size: 26px;
+}
+.jl.ca .ca-clean .ca-step {
+  padding: 15px 0;
+  font-size: 27px;
+}
+.jl.ca .ca-clean .ca-steps {
+  padding: 18px 38px 24px;
+}
+.jl.ca .ca-timeline .ca-tl {
+  margin-top: 96px;
+}
+.jl.ca .ca-timeline .ca-tl-name {
+  font-size: 34px;
+}
+.jl.ca .ca-timeline .ca-body {
+  font-size: 25px;
+}
+.jl.ca .ca-swe2 .ca-chart {
+  gap: 36px;
+}
+.jl.ca .ca-swe2 .ca-bar-row {
+  font-size: 32px;
+  grid-template-columns: 300px 1fr 100px;
+}
+.jl.ca .ca-swe2 .ca-bar-track {
+  height: 64px;
+}
+.jl.ca .ca-swe2 .ca-split {
+  margin-top: 60px;
+}
+.jl.ca .ca-close .ca-cols3 {
+  margin-top: 70px;
+}
+.jl.ca .ca-close .ca-name {
+  font-size: 42px;
+}
+.jl.ca .ca-close .ca-body {
+  font-size: 28px;
+}
