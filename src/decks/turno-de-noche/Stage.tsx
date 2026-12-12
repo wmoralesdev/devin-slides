@@ -10,7 +10,7 @@ import "./turno.css";
  */
 
 const WIDTH = 1920;
-export const TOTAL = 20;
+export const TOTAL = 21;
 
 type StageProps = {
   /** 1-based, like the original deck. */

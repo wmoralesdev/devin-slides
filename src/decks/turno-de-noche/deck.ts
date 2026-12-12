@@ -10,6 +10,7 @@ import {
   Caso5Slide,
   Caso6Slide,
   CierreSlide,
+  InvitacionSlide,
   CortoSlide,
   DanielaSlide,
   DelegadoSlide,
@@ -237,12 +238,28 @@ export const turnoDeNocheDeck: Deck = {
       speakerNotes: notes("0:50", "La lección. La diferencia fue el pedido. No le di una tarea, le di un trabajo. Y la receta tiene 4 partes: un objetivo, la información, reglas y una revisión cada mañana. Dejá que le tomen foto."),
     },
     {
-      slug: "preguntas",
+      slug: "saber-a-donde-ir",
       title: "En la era de los Bots, las ideas sobran.",
       kicker: "Cierre · 0:40",
       component: CierreSlide,
       guide: { intro: "En la era de los Bots, las ideas sobran. Lo que vale es saber a dónde ir." },
-      speakerNotes: notes("0:40", "Cierre, despacio y con pausas: Hoy cualquiera puede tirarle ideas a una IA. Y la IA las va a construir todas… como el que pide todo. Pero el que ganó no tenía más ideas. Tenía una meta clara. (Pausa.) En la era de los Bots, las ideas sobran. (Pausa.) Lo que vale es saber a dónde ir. Gracias. Después abrí preguntas."),
+      speakerNotes: notes("0:40", "Cierre, despacio y con pausas: Hoy cualquiera puede tirarle ideas a una IA. Y la IA las va a construir todas… como el que pide todo. Pero el que ganó no tenía más ideas. Tenía una meta clara. (Pausa.) En la era de los Bots, las ideas sobran. (Pausa.) Lo que vale es saber a dónde ir. Gracias."),
+    },
+    {
+      slug: "preguntas",
+      title: "ElevenCreative Build Night",
+      kicker: "Invitación y preguntas",
+      component: InvitacionSlide,
+      guide: {
+        intro: "Te invitamos a la ElevenCreative Build Night: una noche para crear con IA de voz y audio usando ElevenLabs. Narraciones, podcasts, música, efectos de sonido, doblaje o personajes con voz.",
+        sections: [
+          { title: "Cuándo", body: "Viernes 18 de diciembre, de 6:00 a 9:00 pm." },
+          { title: "Dónde", body: "UFG, Edificio de Bibliotecas y Laboratorios Especializados, Ave. Francisco Gavidia, San Salvador." },
+          { title: "Qué traer", body: "Tu laptop, audífonos y ganas de experimentar. No necesitás experiencia." },
+        ],
+        takeaway: "Registrate en luma.com/h4eno9db.",
+      },
+      speakerNotes: notes("1:00", "Antes de las preguntas, una invitación: el viernes 18 de diciembre, de 6 a 9 pm, hacemos la ElevenCreative Build Night en la UFG, con ElevenLabs. Una noche para crear con IA de voz y audio: no hace falta experiencia, solo laptop y audífonos. El QR lleva al registro en Luma. (Dejá el QR en pantalla y abrí preguntas.)"),
     },
   ],
 };
