@@ -28,7 +28,6 @@ export const speakers = {
   walter: { id: "walter-morales", name: "Walter Morales", role: "Co-founder · Ai Labs y MediConecto", bot: "blossom" },
   /** «Devin Security: del hallazgo al pull request». */
   seguridad: { id: "hector-martinez", name: "Hector Martinez", role: "Software Engineer · Seguridad y escalabilidad", photo: "/speakers/hector-martinez.png", bot: "hexagon" },
-  speaker4: { id: "speaker-4", name: "Speaker Cuatro", role: "Rol por confirmar", bot: "triangle" },
   speaker5: { id: "speaker-5", name: "Speaker Cinco", role: "Rol por confirmar", bot: "teardrop" },
 } satisfies Record<string, Speaker>;
 
