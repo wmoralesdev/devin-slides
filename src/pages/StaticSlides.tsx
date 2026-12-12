@@ -7,6 +7,7 @@ import { formatSlideNumber } from "../decks/slideNumbers";
 import { SlideControls } from "../components/presenter/SlideControls";
 import { useSlideTheme } from "../components/presenter/useSlideTheme";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
+import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
 import "./static-slides.css";
 
 /** Public reading mode: the URL is its only navigation state. */
@@ -80,6 +81,11 @@ function SlideReader({
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
+      if (isFullscreenShortcut(event)) {
+        event.preventDefault();
+        void toggleFullscreen();
+        return;
+      }
       if (
         event.altKey ||
         event.ctrlKey ||

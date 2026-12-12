@@ -15,6 +15,7 @@ import { EndSessionModal } from "../components/presenter/EndSessionModal";
 import { ProjectedQuestion } from "../components/presenter/ProjectedQuestion";
 import { useSlideTheme } from "../components/presenter/useSlideTheme";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
+import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
 import { useLive, useLiveTransport } from "../live/LiveProvider";
 import { useSession } from "../live/useSession";
 import { ProjectedQr } from "../components/presenter/ProjectedQr";
@@ -215,6 +216,11 @@ function Workbench({
   }
   useEffect(() => {
     function keydown(e: KeyboardEvent) {
+      if (isFullscreenShortcut(e) && !document.querySelector("dialog[open]")) {
+        e.preventDefault();
+        void fullscreen();
+        return;
+      }
       if (
         document.querySelector("dialog[open]") ||
         e.altKey ||

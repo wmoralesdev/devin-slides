@@ -9,6 +9,7 @@ import { ProjectedQuestion } from "../components/presenter/ProjectedQuestion";
 import { ProjectedQr } from "../components/presenter/ProjectedQr";
 import { stableContent } from "../components/presenter/sessionContent";
 import { useAmbientMotion } from "../components/presenter/useAmbientMotion";
+import { isFullscreenShortcut } from "../components/presenter/fullscreenShortcut";
 
 export function ProjectionPage() {
   const { deckSlug, sessionId } = projectionRoute.useParams();
@@ -51,6 +52,15 @@ function LiveProjection({
       window.removeEventListener("offline", updateOnline);
     };
   }, []);
+  useEffect(() => {
+    function keydown(event: KeyboardEvent) {
+      if (!isFullscreenShortcut(event)) return;
+      event.preventDefault();
+      void toggleFullscreen();
+    }
+    window.addEventListener("keydown", keydown);
+    return () => window.removeEventListener("keydown", keydown);
+  });
   async function toggleFullscreen() {
     setFullscreenError("");
     try {
