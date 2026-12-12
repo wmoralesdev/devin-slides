@@ -14,3 +14,12 @@ export function pickOne<T>(pool: readonly T[], random?: (buffer: Uint32Array) =>
   if (pool.length === 0) return undefined;
   return pool[secureRandomInt(pool.length, random)];
 }
+
+/** Up to this many winners, one at a time; past it, in even batches of at most this many. */
+const MAX_BATCH = 5;
+
+/** 1 for small raffles; otherwise batches as even as possible: 20 → 5·5·5·5, 7 → 4·3, 11 → 4·4·3. */
+export function batchSize(total: number) {
+  if (total <= MAX_BATCH) return 1;
+  return Math.ceil(total / Math.ceil(total / MAX_BATCH));
+}

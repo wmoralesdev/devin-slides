@@ -5,10 +5,10 @@ import { HalftoneMark } from "../decks/backing/HalftoneMark";
 import { EVENT } from "../brand/event";
 import { isFullscreenShortcut } from "../components/keyboardShortcuts";
 import { attendeesFromCsv, type Attendee } from "../raffle/csv";
-import { pickOne, secureRandomInt } from "../raffle/draw";
+import { batchSize, pickOne, secureRandomInt } from "../raffle/draw";
 import { NameReel, fitName } from "../raffle/NameReel";
 import { launchConfetti } from "../raffle/confetti";
-import { playFanfare, playTick, primeAudio } from "../raffle/sound";
+import { playFanfare, playLand, playTick, primeAudio } from "../raffle/sound";
 import "../decks/backing/backing.css";
 import "./raffle.css";
 
@@ -16,14 +16,18 @@ import "./raffle.css";
 const MARK_AREA = { left: 0.285, top: 7 / 56.25, width: 0.11, height: (11 * 324) / 278 / 56.25 };
 const STORAGE_KEY = "devin-slides:rifa";
 const SPIN_MS = 6800;
+/** In a batch the first reel stops sooner and each next one waits a beat longer. */
+const BATCH_FIRST_MS = 3800;
+const BATCH_STAGGER_MS = 850;
 const STRIP_LENGTH = 34;
 
 type Spin = { slot: number; winner: Attendee; strip: string[] };
 type Phase =
   | { kind: "ready" }
-  | { kind: "spinning"; spin: Spin }
-  | { kind: "revealed"; spin: Spin }
+  | { kind: "spinning"; spins: Spin[] }
+  | { kind: "revealed"; spins: Spin[] }
   | { kind: "summary" };
+
 
 type Saved = {
   attendees: Attendee[];
@@ -64,8 +68,9 @@ const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion:
 
 /**
  * /rifa: a raffle on the projector backing. Upload the guest list (Luma's CSV
- * export; only checked-in guests enter), set how many winners, and reveal them
- * one by one: a slot reel of names that slows down, then confetti. Space or
+ * export; only checked-in guests enter), set how many winners, and reveal them:
+ * a slot reel of names that slows down, then confetti. Up to five winners come
+ * one at a time; more come in batches of up to five reels that stop in turn. Space or
  * Enter advances. In the summary, a winner who isn't in the room can be
  * redrawn. The list stays in this tab only (sessionStorage), never on a server.
  */
@@ -80,6 +85,8 @@ export function RafflePage() {
   const [phase, setPhase] = useState<Phase>(saved?.winners.length ? { kind: "summary" } : { kind: "ready" });
   const [muted, setMuted] = useState(false);
   const [error, setError] = useState("");
+  const [landedSlots, setLandedSlots] = useState<number[]>([]);
+  const landedRef = useRef(0);
   const confettiRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const idle = useIdle(attendees.length > 0);
@@ -98,29 +105,46 @@ export function RafflePage() {
   const eligible = useMemo(() => attendees.filter((a) => !pastWinners.includes(a.id) && !absent.includes(a.id)), [attendees, pastWinners, absent]);
   const roundSize = Math.max(1, Math.min(count, eligible.length));
 
+  /** Draws one distinct winner per slot from `from` and starts their reels. */
   const spin = useCallback(
-    (slot: number, from: Attendee[]) => {
-      const winner = pickOne(from);
-      if (!winner) {
+    (slots: number[], from: Attendee[]) => {
+      const left = [...from];
+      const spins: Spin[] = [];
+      for (const slot of slots) {
+        const winner = pickOne(left);
+        if (!winner) break;
+        left.splice(left.indexOf(winner), 1);
+        spins.push({ slot, winner, strip: buildStrip(attendees, winner) });
+      }
+      if (spins.length === 0) {
         setError("No queda nadie más por sortear.");
         setPhase({ kind: "summary" });
         return;
       }
       setError("");
       primeAudio();
-      setPhase({ kind: "spinning", spin: { slot, winner, strip: buildStrip(attendees, winner) } });
+      landedRef.current = 0;
+      setLandedSlots([]);
+      setPhase({ kind: "spinning", spins });
     },
     [attendees],
   );
 
+  /** A reel stopped: a click for it, and once the whole batch is in, the celebration. */
   const landed = useCallback(
-    (current: Spin) => {
+    (current: Spin, spins: Spin[]) => {
+      landedRef.current += 1;
+      setLandedSlots((list) => [...list, current.slot]);
+      if (landedRef.current < spins.length) {
+        if (!muted) playLand();
+        return;
+      }
       setWinners((list) => {
-        const next = [...list];
-        next[current.slot] = current.winner;
-        return next;
+        const updated = [...list];
+        for (const s of spins) updated[s.slot] = s.winner;
+        return updated;
       });
-      setPhase({ kind: "revealed", spin: current });
+      setPhase({ kind: "revealed", spins });
       if (!muted) playFanfare();
       if (confettiRef.current && !prefersReducedMotion()) launchConfetti(confettiRef.current);
     },
@@ -129,11 +153,15 @@ export function RafflePage() {
 
   const advance = useCallback(() => {
     if (phase.kind === "spinning" || attendees.length === 0) return;
+    const nextSlots = (from: number) => {
+      const size = Math.min(batchSize(roundSize), roundSize - from);
+      return Array.from({ length: size }, (_, i) => from + i);
+    };
     if (phase.kind === "ready") {
       setWinners([]);
-      spin(0, eligible);
+      spin(nextSlots(0), eligible);
     } else if (phase.kind === "revealed") {
-      if (winners.length < roundSize) spin(winners.length, pool);
+      if (winners.length < roundSize) spin(nextSlots(winners.length), pool);
       else setPhase({ kind: "summary" });
     } else {
       // Another round, for the next prize: today's winners sit it out.
@@ -147,7 +175,7 @@ export function RafflePage() {
     const missing = winners[slot];
     setAbsent((list) => [...list, missing.id]);
     spin(
-      slot,
+      [slot],
       pool.filter((a) => a.id !== missing.id),
     );
   };
@@ -195,8 +223,16 @@ export function RafflePage() {
     return () => window.removeEventListener("keydown", keydown);
   }, [advance]);
 
-  const total = phase.kind === "spinning" || phase.kind === "revealed" ? Math.max(roundSize, winners.length) : roundSize;
-  const shown = phase.kind === "spinning" ? winners.filter((_, i) => i !== phase.spin.slot) : phase.kind === "revealed" ? winners.filter((_, i) => i !== phase.spin.slot) : [];
+  const total = Math.max(roundSize, winners.length);
+  const drawing = phase.kind === "spinning" || phase.kind === "revealed" ? phase.spins : [];
+  const isBatch = drawing.length > 1;
+  const drawingSlots = new Set(drawing.map((s) => s.slot));
+  // One at a time, the earlier winners wait below the reel; batches show a count instead.
+  const shown = isBatch ? [] : winners.filter((_, i) => !drawingSlots.has(i));
+  const first = drawing[0]?.slot ?? 0;
+  const last = drawing[drawing.length - 1]?.slot ?? 0;
+  const drawLabel = isBatch ? `// Ganadores ${first + 1}–${last + 1} de ${total}` : `// Ganador ${first + 1} de ${total}`;
+  const columns = winners.length > 10 ? 3 : winners.length > 4 ? 2 : 1;
 
   const primaryLabel =
     phase.kind === "ready"
@@ -205,7 +241,9 @@ export function RafflePage() {
         ? "Sorteando…"
         : phase.kind === "revealed"
           ? winners.length < roundSize
-            ? "Siguiente ganador"
+            ? batchSize(roundSize) > 1
+              ? "Siguiente grupo"
+              : "Siguiente ganador"
             : "Ver ganadores"
           : "Otra ronda";
 
@@ -246,16 +284,27 @@ export function RafflePage() {
               ) : phase.kind === "summary" ? (
                 <div className="rf-summary" key="summary">
                   <p className="rf-eyebrow">// {winners.length === 1 ? "Ganador" : "Ganadores"}</p>
-                  <ol className={`rf-winners ${winners.length > 4 ? "is-two-columns" : ""}`}>
+                  <ol className="rf-winners" data-columns={columns}>
                     {winners.map((winner, i) => (
                       <li key={`${winner.id}-${i}`} style={{ "--i": i } as CSSProperties}>
                         <span className="rf-winner-number">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="rf-winner-name" style={{ fontSize: `${fitName(winner.name, winners.length > 4 ? 2.4 : 3.4, winners.length > 4 ? 19 : 40)}cqw` }}>
+                        <span
+                          className="rf-winner-name"
+                          // One size for the whole list; in columns, long names wrap to a second line.
+                          style={columns === 1 ? { fontSize: `${fitName(winner.name, 3.4, 40)}cqw` } : undefined}
+                        >
                           {winner.name}
                         </span>
-                        <button type="button" className="rf-redraw" onClick={() => redraw(i)} disabled={pool.length === 0}>
+                        <button
+                          type="button"
+                          className="rf-redraw"
+                          onClick={() => redraw(i)}
+                          disabled={pool.length === 0}
+                          aria-label={`${winner.name} no está: sortear otro`}
+                          title="No está: sortear otro"
+                        >
                           <ArrowsClockwise size={14} aria-hidden="true" />
-                          No está
+                          {columns === 1 && "No está"}
                         </button>
                       </li>
                     ))}
@@ -264,16 +313,26 @@ export function RafflePage() {
               ) : (
                 <div className="rf-draw" key="draw">
                   <p className={`rf-eyebrow ${phase.kind === "revealed" ? "is-celebrating" : ""}`}>
-                    {phase.kind === "revealed" ? "// ¡Felicidades!" : `// Ganador ${phase.spin.slot + 1} de ${total}`}
+                    {phase.kind === "revealed" ? "// ¡Felicidades!" : drawLabel}
                   </p>
-                  <NameReel
-                    key={`${phase.spin.slot}-${phase.spin.winner.id}-${phase.spin.strip.length}-${phase.spin.strip[0]}`}
-                    strip={phase.spin.strip}
-                    duration={prefersReducedMotion() ? 400 : SPIN_MS}
-                    landed={phase.kind === "revealed"}
-                    onTick={muted ? undefined : playTick}
-                    onDone={() => landed(phase.spin)}
-                  />
+                  <div className={`rf-reels ${isBatch ? "is-batch" : ""}`}>
+                    {phase.spins.map((s, i) => {
+                      const reduced = prefersReducedMotion();
+                      const duration = reduced ? 400 + i * 150 : isBatch ? BATCH_FIRST_MS + i * BATCH_STAGGER_MS : SPIN_MS;
+                      return (
+                        <NameReel
+                          key={`${s.slot}-${s.winner.id}-${s.strip[0]}`}
+                          strip={s.strip}
+                          duration={duration}
+                          compact={isBatch}
+                          landed={phase.kind === "revealed" || landedSlots.includes(s.slot)}
+                          // In a batch only the last reel ticks, or the clicks would blur into noise.
+                          onTick={muted || i !== phase.spins.length - 1 ? undefined : playTick}
+                          onDone={() => landed(s, phase.spins)}
+                        />
+                      );
+                    })}
+                  </div>
                   <ol className="rf-chips" aria-label="Ganadores hasta ahora">
                     {shown.map((winner) => (
                       <li key={winner.id}>{winner.name}</li>

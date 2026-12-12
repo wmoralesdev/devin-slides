@@ -42,3 +42,12 @@ export function playFanfare() {
   [523.25, 659.25, 783.99, 1046.5].forEach((frequency, i) => tone(ctx, frequency, now + i * 0.09, 0.5, 0.11, "triangle"));
   [523.25, 783.99, 1046.5].forEach((frequency) => tone(ctx, frequency, now + 0.38, 1.1, 0.06, "sine"));
 }
+
+/** One reel of a batch stopping: a short two-note chime. */
+export function playLand() {
+  const ctx = context();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  tone(ctx, 783.99, now, 0.25, 0.08, "triangle");
+  tone(ctx, 1174.66, now + 0.06, 0.35, 0.07, "triangle");
+}

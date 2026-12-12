@@ -12,6 +12,7 @@ export function NameReel({
   onTick,
   onDone,
   landed,
+  compact = false,
 }: {
   strip: string[];
   duration: number;
@@ -19,6 +20,8 @@ export function NameReel({
   onDone: () => void;
   /** The winner is in place: the middle row celebrates. */
   landed: boolean;
+  /** A smaller reel, one of several in a batch: one row with a hint of its neighbours. */
+  compact?: boolean;
 }) {
   const target = strip.length - 1;
   const [offset, setOffset] = useState(landed ? target : 0);
@@ -70,7 +73,7 @@ export function NameReel({
           transform: `translate3d(0, calc(${i - offset} * var(--rf-row)), 0)`,
           opacity: Math.max(0, 1 - distance * 0.55),
           filter: speed > 0.12 ? `blur(${Math.min(speed * 0.5, 0.35)}cqw)` : undefined,
-          fontSize: `${fitName(name)}cqw`,
+          fontSize: `${compact ? fitName(name, 3.4) : fitName(name)}cqw`,
         }}
         aria-hidden={i !== center}
       >
@@ -80,7 +83,7 @@ export function NameReel({
   }
 
   return (
-    <div className={`rf-reel ${landed ? "is-landed" : ""}`}>
+    <div className={`rf-reel ${compact ? "is-compact" : ""} ${landed ? "is-landed" : ""}`}>
       <div className="rf-reel-band" aria-hidden="true" />
       {rows}
       <span className="sr-only" role="status">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attendeesFromCsv, parseCsv } from "./csv";
-import { pickOne, secureRandomInt } from "./draw";
+import { batchSize, pickOne, secureRandomInt } from "./draw";
 
 describe("parseCsv", () => {
   it("handles BOM, quotes, commas, line breaks and CRLF", () => {
@@ -52,5 +52,16 @@ describe("secureRandomInt", () => {
       expect(value).toBeLessThan(5);
     }
     expect(pickOne([])).toBeUndefined();
+  });
+});
+
+describe("batchSize", () => {
+  it("draws up to five one at a time, then in even batches of at most five", () => {
+    expect([1, 3, 5].map(batchSize)).toEqual([1, 1, 1]);
+    expect(batchSize(6)).toBe(3);
+    expect(batchSize(7)).toBe(4);
+    expect(batchSize(10)).toBe(5);
+    expect(batchSize(11)).toBe(4);
+    expect(batchSize(20)).toBe(5);
   });
 });

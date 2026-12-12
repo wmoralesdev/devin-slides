@@ -143,7 +143,11 @@
 }
 .rf-reel-band {
   position: absolute;
-  inset: calc(var(--rf-row)) 0;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--rf-row);
+  margin-top: calc(var(--rf-row) / -2);
   border-block: 1px solid rgb(165 157 255 / 0.35);
   background: linear-gradient(90deg, rgb(97 74 252 / 0.16), rgb(97 74 252 / 0.04) 70%, transparent);
   transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
@@ -152,6 +156,19 @@
   border-color: rgb(0 236 126 / 0.55);
   background: linear-gradient(90deg, rgb(0 236 126 / 0.16), rgb(97 74 252 / 0.08) 70%, transparent);
   animation: rf-band-flash 0.9s ease-out both;
+}
+/* A batch: up to five short reels stacked, each one row tall. */
+.rf-reels {
+  display: grid;
+}
+.rf-reels.is-batch {
+  gap: 0.9cqw;
+}
+.rf-reel.is-compact {
+  --rf-row: 5cqw;
+  height: calc(var(--rf-row) * 1.36);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
 }
 .rf-reel-row {
   position: absolute;
@@ -211,9 +228,13 @@
   padding: 0;
   list-style: none;
 }
-.rf-winners.is-two-columns {
-  grid-template-columns: 1fr 1fr;
+.rf-winners[data-columns="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 3cqw;
+}
+.rf-winners[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2.2cqw;
 }
 .rf-winners li {
   --i: 0;
@@ -226,8 +247,45 @@
   animation: rf-fade-up 0.6s var(--rf-ease) both;
   animation-delay: calc(var(--i) * 90ms);
 }
-.rf-winners.is-two-columns li {
-  min-height: 4cqw;
+/* In columns: one name size, up to two lines, and "No está" shows on hover over the name. */
+.rf-winners:not([data-columns="1"]) li {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 4.4cqw;
+  padding-block: 0.5cqw;
+}
+.rf-winners:not([data-columns="1"]) .rf-winner-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.rf-winners[data-columns="2"] .rf-winner-name {
+  font-size: 2.1cqw;
+}
+.rf-winners[data-columns="3"] li {
+  gap: 0.9cqw;
+}
+.rf-winners[data-columns="3"] .rf-winner-name {
+  font-size: 1.5cqw;
+}
+.rf-winners[data-columns="3"] .rf-winner-number {
+  font-size: 0.95cqw;
+}
+.rf-winners:not([data-columns="1"]) .rf-redraw {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  background: #111112;
+  opacity: 0;
+}
+.rf-winners:not([data-columns="1"]) li:hover .rf-redraw,
+.rf-winners:not([data-columns="1"]) .rf-redraw:focus-visible {
+  opacity: 1;
 }
 .rf-winner-number {
   color: #a59dff;
