@@ -35,7 +35,7 @@ Una entrada del `outline` sin `component` se muestra como borrador. La bibliotec
 
 ## Subir una charla nueva
 
-1. Agregá al speaker en `src/brand/speakers.ts` con un bot de Devin propio (`bot`, de `src/brand/bots.ts`) que nadie use (el test lo verifica). El lugar reservado `speaker5` ya tiene carpeta en `src/decks/speaker-5/`. `src/decks/turno-de-noche/` es un ejemplo de charla completa con componentes propios sobre la línea de `devin-for-solo-founders` (escenario 1920×1080 en `Stage.tsx`), con los bots de Devin como interfaz. Si hay retrato, va en `public/speakers/<id>.png`.
+1. Agregá al speaker en `src/brand/speakers.ts` con un bot de Devin propio (`bot`, de `src/brand/bots.ts`) que nadie use (el test lo verifica). `src/decks/turno-de-noche/` es un ejemplo de charla completa con componentes propios sobre la línea de `devin-for-solo-founders` (escenario 1920×1080 en `Stage.tsx`), con los bots de Devin como interfaz. Si hay retrato, va en `public/speakers/<id>.png`.
 2. Creá `src/decks/<slug>/deck.ts` con `defineTalk({ slug, title, description, topic, speaker, accent, about, outline })`. El slug: minúsculas, números y guiones.
 3. Importá el deck en `src/decks/talks.ts`, en su turno de la agenda.
 4. Escribí el `outline`: una idea por slide, con `slug`, `title`, `kicker` (momento · tiempo) y `guide.intro`.

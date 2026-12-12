@@ -76,4 +76,20 @@ describe("Devin decks", () => {
       }
     }
   });
+
+  it("keeps Flappy Cat at 7 talk slides (xx / 07)", () => {
+    const deck = talkDecks.find((entry) => entry.slug === "flappy-cat-con-devin");
+    expect(deck).toBeDefined();
+    const talkSlides = deck!.slides.filter((slide) => slide.slug !== "espera");
+    expect(talkSlides.map((slide) => slide.slug)).toEqual([
+      "portada",
+      "saul-calderon",
+      "asi-arranca",
+      "trabajando",
+      "juego-y-pruebas",
+      "demo",
+      "preguntas",
+    ]);
+    expect(talkSlides).toHaveLength(7);
+  });
 });
