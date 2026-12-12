@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { DevinBot } from "../../brand/DevinBot";
 import { BOTS, type BotId } from "../../brand/bots";
 import { d, Stage } from "./Stage";
@@ -158,7 +159,7 @@ export function EmpresaSlide() {
           <span className="it blue">Señal Feliz.</span>
         </h2>
         <p className="a sub" style={d(2)}>
-          Vende internet. Es inventada.
+          Vende internet.
         </p>
         <div className="a tn-problem" style={d(4)}>
           <span className="mono">El problema</span>
@@ -818,12 +819,12 @@ export function RecetaSlide() {
   );
 }
 
-/* ---------- 20 · Cierre y preguntas ---------- */
+/* ---------- 20 · Cierre ---------- */
 export function CierreSlide() {
   return (
     <Stage n={20} tone="dark" hideName className="tn-end">
       <div className="tn-end-text">
-        <p className="a sub" style={d(0, { fontSize: 44, marginTop: 0 })}>
+        <p className="a sub" style={d(0, { fontSize: 48, marginTop: 0 })}>
           En la era de los Bots,
         </p>
         <h1 className="a" style={d(1)}>
@@ -832,24 +833,66 @@ export function CierreSlide() {
           <span className="it blue">Lo que vale es saber a dónde ir.</span>
         </h1>
       </div>
-      <div className="a tn-end-foot" style={d(3)}>
-        <div className="tn-end-q">
-          ¿Preguntas<span className="blue">?</span>
+      <div className="az tn-end-bots" style={d(2)} aria-hidden="true">
+        <Bot id="delegado" size={280} className="bob tn-glow" />
+        <div>
+          {(["corto", "trucos", "todo"] as const).map((id) => (
+            <Bot key={id} id={id} size={120} asleep />
+          ))}
         </div>
+      </div>
+    </Stage>
+  );
+}
+
+/* ---------- 21 · Invitación y preguntas ---------- */
+export const INVITE_URL = "https://luma.com/h4eno9db";
+
+const INVITE_DETAILS = [
+  ["Cuándo", "Viernes 18 de diciembre · 6:00 a 9:00 pm"],
+  ["Dónde", "Biblioteca Café · Presidente Plaza"],
+  ["Traé", "Tu laptop y audífonos. No necesitás experiencia."],
+] as const;
+
+export function InvitacionSlide() {
+  return (
+    <Stage n={21} tone="dark" hideName className="tn-invite">
+      <div className="tn-invite-text">
+        <Kick n="→">Próximo evento</Kick>
+        <h2 className="a" style={d(1)}>
+          ElevenCreative
+          <br />
+          <span className="it blue">Build Night</span>
+        </h2>
+        <p className="a sub" style={d(2)}>
+          Una noche para crear con IA de voz y audio.
+        </p>
+        <div className="tn-invite-details">
+          {INVITE_DETAILS.map(([label, text], index) => (
+            <div key={label} className="a" style={d(3 + index)}>
+              <span className="mono">{label}</span>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="a tn-end-foot tn-invite-host" style={d(6)}>
         <div className="tn-end-me">
           <img src={PHOTO} alt="Daniela Huezo" />
           <div>
             <b>Daniela Huezo</b>
-            <span className="mono">Co-founder · Ai Labs</span>
+            <span className="mono">Organiza junto a Eleven Creative</span>
           </div>
         </div>
       </div>
-      <div className="az tn-end-bots" style={d(2)} aria-hidden="true">
-        <Bot id="delegado" size={260} className="bob tn-glow" />
-        <div>
-          {(["corto", "trucos", "todo"] as const).map((id) => (
-            <Bot key={id} id={id} size={110} asleep />
-          ))}
+      <div className="az tn-invite-qr" style={d(2)}>
+        <Bot id="delegado" size={150} className="bob tn-invite-bot" />
+        <div className="tn-invite-card">
+          <div className="tn-invite-code">
+            <QRCodeSVG value={INVITE_URL} size={340} level="M" marginSize={2} title="Registrarse en la ElevenCreative Build Night" />
+          </div>
+          <b className="mono">luma.com/h4eno9db</b>
+          <span>Escaneá para registrarte</span>
         </div>
       </div>
     </Stage>
